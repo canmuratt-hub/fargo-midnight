@@ -8,7 +8,7 @@
 [![Language: Compact v0.22](https://img.shields.io/badge/Compact-compactc_0.30.0-1f5138.svg)](https://docs.midnight.network/)
 [![Tests: 25 Passing](https://img.shields.io/badge/Tests-25%2F25_Passing-1f5138.svg)](#2-run-simulation-qa--gateway-tests-25-test-cases)
 
-**Live Interactive Demo:** [https://canmuratt-hub.github.io/fargo-midnight/](https://canmuratt-hub.github.io/fargo-midnight/)
+**Live Interactive Demo:** [https://canmuratt-hub.github.io/fargo-midnight/](https://canmuratt-hub.github.io/fargo-midnight/) · **Privacy & CSP Audit:** [SECURITY.md](./SECURITY.md)
 
 ---
 
