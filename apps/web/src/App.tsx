@@ -29,7 +29,7 @@ import {
   Wallet,
   X,
 } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { type Locale, UI_COPY } from "./i18n";
 
 type ActiveTab = "storefront" | "checkout" | "policies" | "sdk";
@@ -161,7 +161,10 @@ interface StorefrontModalState {
 }
 
 export function App() {
-  const client = useMemo(() => createSeededClient(), []);
+  const [client, setClient] = useState<FargoCommerceClient>(() =>
+    createSeededClient(),
+  );
+  const [ramWipedNotice, setRamWipedNotice] = useState<boolean>(false);
   const [locale, setLocale] = useState<Locale>("en");
   const t = UI_COPY[locale];
 
@@ -458,6 +461,20 @@ export function App() {
     await navigator.clipboard.writeText(text);
     setCopiedSnippet(true);
     setTimeout(() => setCopiedSnippet(false), 1800);
+  }
+
+  function handleWipeEphemeralRam(): void {
+    const freshClient = createSeededClient();
+    setClient(freshClient);
+    setLedgerView(freshClient.inspectDualLedger());
+    setLastOutcome(null);
+    setLastWebhook(null);
+    setShowWebhookModal(false);
+    setPopupState(null);
+    setActiveCertificate(null);
+    setBankSealedLimit(null);
+    setRamWipedNotice(true);
+    setTimeout(() => setRamWipedNotice(false), 2000);
   }
 
   return (
@@ -1632,6 +1649,29 @@ export function App() {
           </div>
         </div>
       )}
+
+      {/* Zero-Trace Privacy & CSP Telemetry Footer */}
+      <footer className="privacy-footer">
+        <div className="privacy-footer-status">
+          <span className="status-indicator" />
+          <span>{t.privacyFooterBadge}</span>
+        </div>
+        <button
+          type="button"
+          className="btn-outline"
+          onClick={handleWipeEphemeralRam}
+        >
+          {ramWipedNotice ? (
+            <>
+              <Check size={13} /> {t.sessionWipedMsg}
+            </>
+          ) : (
+            <>
+              <Lock size={13} /> {t.wipeSessionBtn}
+            </>
+          )}
+        </button>
+      </footer>
     </div>
   );
 }

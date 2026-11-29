@@ -183,6 +183,10 @@ export const UI_COPY = {
     arch3Title: "3. Unlinkable Pseudonyms & Replay Protection",
     arch3Body:
       "Derives merchant-scoped pseudonyms so buyers cannot be tracked across platforms, while deterministic nullifiers block order replay attacks on-chain.",
+    privacyFooterBadge:
+      "ZERO-TRACE BROWSER POLICY: 0 Cookies · 0 LocalStorage · CSP connect-src 'self' · 0 External Trackers",
+    wipeSessionBtn: "Wipe Ephemeral RAM",
+    sessionWipedMsg: "RAM Cleared",
   },
   tr: {
     editionBadge: "MIDNIGHT COMPACT · ÇİFT DEFTER PROTOKOLÜ",
@@ -364,5 +368,9 @@ export const UI_COPY = {
     arch3Title: "3. Takip Edilemez Kimlik & Kopya Koruması",
     arch3Body:
       "Her mağaza için farklı anonim alıcı kodu üreterek fişlenmeyi önler; tek kullanımlık Nullifier damgasıyla aynı siparişin tekrar kullanılmasını engeller.",
+    privacyFooterBadge:
+      "SIFIR-İZ TARAYICI GÜVENLİĞİ: 0 Çerez (Cookie) · 0 LocalStorage · CSP Dış Ağ Kilitli · 0 İzleyici",
+    wipeSessionBtn: "Geçici RAM Belleğini Sıfırla",
+    sessionWipedMsg: "RAM Temizlendi",
   },
 } as const;
