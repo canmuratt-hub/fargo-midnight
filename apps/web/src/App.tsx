@@ -215,6 +215,9 @@ export function App() {
   const [newMinAge, setNewMinAge] = useState<number>(21);
   const [newKycTier, setNewKycTier] = useState<KycTierLevel>(2);
   const [newMinCredit, setNewMinCredit] = useState<number>(30_000);
+  const [lastPublishedSlug, setLastPublishedSlug] = useState<string | null>(
+    null,
+  );
   const [merchantSeedsBySlug, setMerchantSeedsBySlug] = useState<
     Record<string, string>
   >(() =>
@@ -452,8 +455,8 @@ export function App() {
       [cleanSlug]: newMerchantSeed,
     }));
     setMerchantSlug(cleanSlug);
+    setLastPublishedSlug(cleanSlug);
     refreshLedger();
-    setActiveTab("checkout");
   }
 
   async function handleCopyCode(): Promise<void> {
@@ -1243,13 +1246,34 @@ export function App() {
             <div className="card-head">
               <div>
                 <div className="eyebrow">{t.registryEyebrow}</div>
-                <h2 className="card-title">{t.registryTitle}</h2>
+                <h2 className="card-title">
+                  {t.registryTitle} ({ledgerView.policies.length})
+                </h2>
                 <p className="card-desc">{t.registryDesc}</p>
               </div>
             </div>
 
+            {lastPublishedSlug && (
+              <div className="result-banner ok">
+                <strong style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                  <ShieldCheck size={16} />
+                  {locale === "tr"
+                    ? `Yeni Mağaza Kuralı Blokzincire Eklendi: ${lastPublishedSlug}`
+                    : `Policy Published on Midnight Ledger: ${lastPublishedSlug}`}
+                </strong>
+              </div>
+            )}
+
             <div className="records-list">
-              {ledgerView.policies.map((pol) => (
+              {[...ledgerView.policies]
+                .sort((a, b) =>
+                  a.merchantSlug === lastPublishedSlug
+                    ? -1
+                    : b.merchantSlug === lastPublishedSlug
+                      ? 1
+                      : 0,
+                )
+                .map((pol) => (
                 <div key={pol.merchantIdHex} className="record-item">
                   <div className="record-top">
                     <strong>
