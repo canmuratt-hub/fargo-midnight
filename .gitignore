@@ -8,3 +8,6 @@ Thumbs.db
 .env.local
 coverage/
 *.tsbuildinfo
+*.mp4
+*.mkv
+*.mov
