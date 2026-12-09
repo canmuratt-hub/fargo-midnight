@@ -30,6 +30,8 @@ function onchainRuntimeV3ShimPlugin(): Plugin {
 }
 
 export default defineConfig({
+  // Read VITE_* variables from the monorepo-root .env (see .env.example)
+  envDir: path.resolve(__dirname, "../.."),
   base: process.env.GITHUB_PAGES === "true" ? "/fargo-midnight/" : "/",
   plugins: [onchainRuntimeV3ShimPlugin(), wasm(), react()],
   define: {

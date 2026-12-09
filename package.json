@@ -2,10 +2,11 @@
   "name": "fargo-midnight",
   "version": "0.1.0",
   "private": true,
-  "description": "FARGO — Privacy-Preserving Commerce Infrastructure built on Midnight Network with Compact Zero-Knowledge Smart Contracts",
+  "description": "FARGO — Cardano Private Commerce: delivery-confirmed tUSDrf escrow on Cardano Preprod + Midnight Compact zero-knowledge privacy layer",
   "license": "Apache-2.0",
   "workspaces": [
     "packages/contract",
+    "packages/cardano",
     "packages/sdk",
     "apps/web"
   ],
@@ -13,11 +14,15 @@
     "docker:compactc": "docker build -t fargo-compactc:0.30.0 -f docker/compactc.Dockerfile .",
     "compact": "npm --workspace @fargo/contract run compact",
     "compact:docker": "docker run --rm -v \"${PWD}:/workspace\" fargo-compactc:0.30.0 packages/contract/src/fargo.compact packages/contract/src/managed/fargo",
-    "build": "npm --workspace @fargo/contract run build && npm --workspace @fargo/sdk run build && npm --workspace @fargo/web run build",
-    "test": "npm --workspace @fargo/contract run test && npm --workspace @fargo/sdk run test",
-    "typecheck": "npm --workspace @fargo/contract run typecheck && npm --workspace @fargo/sdk run typecheck && npm --workspace @fargo/web run typecheck",
+    "build": "npm --workspace @fargo/contract run build && npm --workspace @fargo/cardano run build && npm --workspace @fargo/sdk run build && npm --workspace @fargo/web run build",
+    "test": "npm --workspace @fargo/contract run test && npm --workspace @fargo/cardano run test && npm --workspace @fargo/sdk run test",
+    "typecheck": "npm --workspace @fargo/contract run typecheck && npm --workspace @fargo/cardano run typecheck && npm --workspace @fargo/sdk run typecheck && npm --workspace @fargo/web run typecheck",
     "start:gateway": "npm --workspace @fargo/sdk run start:gateway",
-    "dev": "npm --workspace @fargo/web run dev"
+    "dev": "npm --workspace @fargo/web run dev",
+    "build:libs": "npm --workspace @fargo/contract run build && npm --workspace @fargo/cardano run build",
+    "pretest": "npm run build:libs",
+    "aiken:check": "npm --workspace @fargo/cardano run aiken:check",
+    "aiken:build": "npm --workspace @fargo/cardano run aiken:build"
   },
   "keywords": [
     "midnightntwrk",
@@ -27,6 +32,10 @@
     "privacy",
     "commerce",
     "b2b",
-    "selective-disclosure"
+    "selective-disclosure",
+    "cardano",
+    "aiken",
+    "escrow",
+    "lucid-evolution"
   ]
 }

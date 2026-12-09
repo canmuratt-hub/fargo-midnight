@@ -621,7 +621,36 @@ if (proof.verified) {
 
 export {
   createSignedFargoWebhook,
+  createSignedEscrowWebhook,
   verifyFargoWebhookSignature,
+  type FargoEscrowEventType,
+  type FargoEscrowWebhookPayload,
   type FargoWebhookPayload,
+  type SignedFargoEscrowWebhook,
   type SignedFargoWebhook,
 } from "./webhooks.js";
+
+// Cardano escrow store order registry (browser-safe)
+export {
+  EscrowOrderStore,
+  StoreOrderError,
+  computeOrderAmount,
+  type ChainVerificationStatus,
+  type CreateStoreOrderInput,
+  type OrderPersistence,
+  type StoreNetwork,
+  type StoreOrder,
+  type StoreOrderEvent,
+  type StoreOrderItem,
+  type StoreOrderLock,
+  type StoreOrderSettlement,
+  type StoreOrderStatus,
+  type StoreOrderZk,
+} from "./store.js";
+export {
+  createBlockfrostVerifier,
+  type BlockfrostVerifierOptions,
+  type ChainCheck,
+  type EscrowChainVerifier,
+} from "./chain.js";
+export { buildEscrowWebhookPayload } from "./escrow-events.js";

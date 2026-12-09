@@ -1,7 +1,7 @@
 {
   "name": "@fargo/sdk",
   "version": "0.1.0",
-  "description": "FARGO Plugin & API Integration SDK for Privacy-Preserving Commerce on Midnight Network",
+  "description": "FARGO Plugin & API Integration SDK: Midnight ZK privacy layer + Cardano escrow order gateway",
   "license": "Apache-2.0",
   "type": "module",
   "main": "./dist/index.js",
@@ -17,6 +17,11 @@
       "types": "./dist/gateway.d.ts",
       "import": "./dist/gateway.js",
       "default": "./dist/gateway.js"
+    },
+    "./store-file": {
+      "types": "./dist/store-file.d.ts",
+      "import": "./dist/store-file.js",
+      "default": "./dist/store-file.js"
     }
   },
   "scripts": {
@@ -26,6 +31,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
+    "@fargo/cardano": "*",
     "@fargo/contract": "*",
     "@midnight-ntwrk/compact-runtime": "0.15.0"
   },

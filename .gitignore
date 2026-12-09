@@ -11,3 +11,6 @@ coverage/
 *.mp4
 *.mkv
 *.mov
+.fargo-data/
+packages/cardano/aiken/build/
+packages/cardano/aiken/plutus.json
